@@ -11,6 +11,7 @@
     
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-analytics.js"></script>
 
     <style>
         :root {
@@ -141,7 +142,7 @@
     <div id="video-jumpscare"></div>
 
     <nav>
-        <div id="brand-name">EVELYNX</div>
+        <div id="brand-name">BASTIEN 1975</div>
         <div style="display: flex; gap: 10px;">
             <button onclick="showView('memberView')" class="btn-action btn-secondary"><i class="fas fa-home"></i> HOME</button>
             <button onclick="checkAdminStatus()" id="navAdmin" class="btn-action"><i class="fas fa-user-shield"></i> ADMIN</button>
@@ -213,13 +214,24 @@
     </div>
 
     <script>
-        // --- Firebase Configuration ---
-        // แก้ไขลิงก์ฐานข้อมูลเป็นตัวใหม่ตามที่ระบุ
+        // --- Firebase Configuration Updated ---
         const firebaseConfig = {
-            databaseURL: "https://bastien-d3573-default-rtdb.asia-southeast1.firebasedatabase.app/"
+            apiKey: "AIzaSyD_hoce5GK4QwgAebaLpxCkty3G_-txVT4",
+            authDomain: "evelynx-89178.firebaseapp.com",
+            databaseURL: "https://evelynx-89178-default-rtdb.firebaseio.com",
+            projectId: "evelynx-89178",
+            storageBucket: "evelynx-89178.firebasestorage.app",
+            messagingSenderId: "58560477372",
+            appId: "1:58560477372:web:1b961434367c2f055338b9",
+            measurementId: "G-JFHB7DXYKM"
         };
+        
+        // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
+        if (typeof firebase.analytics === 'function') {
+            firebase.analytics();
+        }
 
         let isAdmin = false;
         const DEFAULT_AVATAR = "https://i.postimg.cc/zvrKL8s8/494689434-680826811541356-487741571349200127-n.png";
